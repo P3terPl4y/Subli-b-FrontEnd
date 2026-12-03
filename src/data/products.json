@@ -1,10 +1,42 @@
 [
-  { "id": 1, "name": "Taza sublimada", "description": "Taza cerámica 11oz con diseño personalizado", "price": 8.5, "image": "https://picsum.photos/seed/taza/400", "badge": "nuevo", "template": "vaso" },
-  { "id": 2, "name": "Franela personalizada", "description": "Franela 100% algodón, sublimación full color", "price": 15, "image": "https://picsum.photos/seed/franela/400", "badge": "oferta", "template": "pullover" },
-  { "id": 3, "name": "Pantalón deportivo", "description": "Pantalón ligero con diseño a todo color", "price": 22, "image": "https://picsum.photos/seed/pantalon/400", "template": "pantalon" },
-  { "id": 4, "name": "Gorra bordada", "description": "Gorra con logo bordado a todo color", "price": 10, "image": "https://picsum.photos/seed/gorra/400", "template": "gorra" },
-  { "id": 5, "name": "Termo 500ml", "description": "Termo de acero inoxidable con grabado láser", "price": 18, "image": "https://picsum.photos/seed/termo/400", "badge": "nuevo", "template": "vaso" },
-  { "id": 6, "name": "Short deportivo", "description": "Short transpirable con diseño personalizado", "price": 17, "image": "https://picsum.photos/seed/short/400", "template": "short" },
-  { "id": 7, "name": "Cojín 40x40", "description": "Funda de cojín sublimada, relleno incluido", "price": 14, "image": "https://picsum.photos/seed/cojin/400", "badge": "oferta", "template": "pullover" },
-  { "id": 8, "name": "Delantal", "description": "Delantal de poliéster con diseño full color", "price": 16, "image": "https://picsum.photos/seed/delantal/400", "template": "pullover" }
+  {
+    "id": 1,
+    "name": "Pullover Clásico",
+    "description": "Pullover de algodón 100% personalizable",
+    "price": 25,
+    "image": "https://picsum.photos/seed/pullover/400",
+    "badge": "nuevo",
+    "template": "pullover",
+    "color": "#3b5998",
+    "texture": "https://picsum.photos/seed/pattern-blue/1024"
+  },
+  {
+    "id": 2,
+    "name": "Pullover Deportivo",
+    "description": "Pullover técnico transpirable para entrenar",
+    "price": 32,
+    "image": "https://picsum.photos/seed/deportivo/400",
+    "template": "pullover",
+    "color": "#222222",
+    "texture": "https://picsum.photos/seed/pattern-black/1024"
+  },
+  {
+    "id": 3,
+    "name": "Pullover Vintage",
+    "description": "Estilo retro con estampado exclusivo",
+    "price": 28,
+    "image": "https://picsum.photos/seed/vintage/400",
+    "badge": "oferta",
+    "template": "pullover",
+    "color": "#b8860b"
+  },
+  {
+    "id": 4,
+    "name": "Pullover Oversize",
+    "description": "Corte holgado unisex, máxima comodidad",
+    "price": 30,
+    "image": "https://picsum.photos/seed/oversize/400",
+    "template": "pullover",
+    "color": "#7f8c8d"
+  }
 ]

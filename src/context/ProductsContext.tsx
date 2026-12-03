@@ -26,9 +26,16 @@ export function ProductsProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     setLoading(true);
-    const items = await listProducts();
-    setProducts(items);
-    setLoading(false);
+    try {
+      const items = await listProducts();
+      console.log('ProductsContext: cargados', items.length, 'productos');
+      setProducts(items);
+    } catch (e) {
+      console.error('ProductsContext.refresh falló:', e);
+      setProducts([]);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {

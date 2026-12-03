@@ -45,7 +45,7 @@ export default function MainScreen() {
         <Pager
           ref={pagerRef}
           style={{ flex: 1 }}
-          initialPage={0}
+          initialPage={activeIndex}
           onPageSelected={(e) => syncFromPager(e.nativeEvent.position)}
         >
           {pages}

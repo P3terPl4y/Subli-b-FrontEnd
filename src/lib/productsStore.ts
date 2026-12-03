@@ -7,17 +7,32 @@ const KEY = 'subli_products_v1';
 // Carga la lista de productos. Si nunca se ha guardado nada,
 // devuelve el seed del JSON y lo persiste para que el admin lo edite.
 export async function listProducts(): Promise<Product[]> {
-  const raw = await storage.get(KEY);
-  if (raw) {
-    try {
+  // 1. Intentar leer desde storage
+  try {
+    const raw = await storage.get(KEY);
+    if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed as Product[];
-    } catch {
-      // si el JSON se corrompe, caemos al seed
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed as Product[];
+      }
     }
+  } catch (e) {
+    console.warn('storage.get products falló, usando seed:', e);
   }
-  const initial = seed as Product[];
-  await storage.set(KEY, JSON.stringify(initial));
+
+  // 2. Fallback: seed del JSON
+  const initial = (seed as Product[]) || [];
+  if (initial.length === 0) {
+    console.warn('⚠️ products.json está vacío o es inválido');
+  }
+
+  // 3. Persistir el seed para futuras cargas (si falla, no es fatal)
+  try {
+    await storage.set(KEY, JSON.stringify(initial));
+  } catch (e) {
+    console.warn('storage.set products falló (no fatal):', e);
+  }
+
   return initial;
 }
 

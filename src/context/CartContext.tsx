@@ -1,22 +1,9 @@
 import { createContext, useContext, useState, ReactNode } from 'react';
+import type { Customization } from '../lib/customization';
 
-export type CartItem = {
-  id: string;
-  kind: 'product' | 'custom';
-  label: string;
-  textureUri: string | null;
-  price?: number;
-  productId?: number;
-  addedAt: number;
-};
+export type CartItem = import("../lib/cartItem").CartItemJSON;
 
-type AddInput = {
-  kind: 'product' | 'custom';
-  label: string;
-  textureUri?: string | null;
-  price?: number;
-  productId?: number;
-};
+type AddInput = CartItem;
 
 type CartContextValue = {
   items: CartItem[];
@@ -31,24 +18,12 @@ const CartContext = createContext<CartContextValue | null>(null);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
 
-  const add: CartContextValue['add'] = ({ kind, label, textureUri, price, productId }) => {
-    setItems((prev) => [
-      ...prev,
-      {
-        id: `${kind}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        kind,
-        label,
-        textureUri: textureUri ?? null,
-        price,
-        productId,
-        addedAt: Date.now(),
-      },
-    ]);
+  const add: CartContextValue["add"] = (input) => {
+    setItems((prev) => [...prev, input as CartItem]);
   };
 
   const clear = () => setItems([]);
-
-  const total = items.reduce((sum, it) => sum + (it.price ?? 0), 0);
+  const total = items.reduce((s, it) => s + (it.price ?? 0), 0);
 
   return (
     <CartContext.Provider value={{ items, count: items.length, total, add, clear }}>

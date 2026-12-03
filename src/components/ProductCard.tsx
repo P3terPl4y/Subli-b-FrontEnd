@@ -1,7 +1,9 @@
+import { Image } from "expo-image";
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Image, Pressable, Text, View } from 'react-native';
+import { Animated, Pressable, Text, View } from "react-native";
 import { Ionicons } from '@expo/vector-icons';
 import { COLORES, styles } from '../styles/productCard.styles';
+import { PRODUCT_IMAGES, FALLBACK_IMAGE } from '../lib/productImages';
 import type { Product } from '../lib/types';
 
 type Props = {
@@ -26,6 +28,9 @@ export default function ProductCard({ product, onAdd, onPress }: Props) {
     }).start();
   }, [pressed, scale]);
 
+  const localImg = PRODUCT_IMAGES[product.id];
+  const imageSource = localImg ?? (product.image ? { uri: product.image } : FALLBACK_IMAGE);
+
   const precioFormateado = `$${product.price.toLocaleString('es-CU', {
     minimumFractionDigits: 2,
   })}`;
@@ -48,7 +53,7 @@ export default function ProductCard({ product, onAdd, onPress }: Props) {
       >
         <View style={styles.imagenContenedor}>
           {product.image ? (
-            <Image source={{ uri: product.image }} style={styles.imagen} />
+            <Image source={imageSource} placeholder={FALLBACK_IMAGE} transition={0} contentFit="cover" style={styles.imagen} />
           ) : (
             <View style={[styles.imagen, styles.sinImagen]}>
               <Ionicons name="image-outline" size={28} color={COLORES.suave} />
